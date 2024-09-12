@@ -1,4 +1,8 @@
-FROM --platform=${TARGETPLATFORM:-"linux/amd64"} instructure/node-passenger:18
-COPY --chown=docker:docker . /usr/src/app
+FROM node:18.20.4-alpine
+WORKDIR /var/src/app
+RUN mkdir -p /var/src/app
+COPY . /var/src/app
+RUN npm install --production
+RUN npm audit fix --force
+# RUN cp .env.example .env
 
-RUN npm ci
