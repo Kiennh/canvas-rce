@@ -4,5 +4,5 @@ RUN mkdir -p /var/src/app
 COPY . /var/src/app
 RUN npm install --production
 RUN npm audit fix --force
-# RUN cp .env.example .env
+ENTRYPOINT [ "npm", "run", "start" ]
 
